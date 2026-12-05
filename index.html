@@ -117,6 +117,30 @@
   .kinds { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
   .kinds span { padding: 6px 12px; border: 1px solid var(--border); border-radius: 999px; font-size: 12.5px; color: var(--haze); }
 
+  /* analysis: the files it opens */
+  .split.top { align-items: start; margin-top: 0; }
+  .fmt { width: 100%; margin-top: 34px; border-collapse: collapse; font-size: 14px; }
+  .fmt th { padding: 0 14px 10px 0; text-align: left; font-family: var(--mono); font-size: 10.5px; font-weight: 400; letter-spacing: .14em; text-transform: uppercase; color: var(--haze); border-bottom: 1px solid var(--border); }
+  .fmt td { padding: 12px 14px 12px 0; border-bottom: 1px solid var(--border-light); color: var(--haze); vertical-align: top; }
+  .fmt td:first-child { color: var(--moon); font-weight: 500; white-space: nowrap; }
+  .fmt td:nth-child(2) { font-family: var(--mono); font-size: 12.5px; color: var(--sky); white-space: nowrap; }
+  .rule { margin-top: 20px; padding: 14px 18px; border: 1px solid var(--border); border-radius: var(--radius-sm); color: var(--haze); font-size: 14px; }
+  .rule b { color: var(--moon); font-weight: 500; }
+
+  /* pricing */
+  .plans { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-top: 34px; }
+  .plan { display: flex; flex-direction: column; gap: 6px; padding: 24px 22px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--carbon); }
+  .plan.pick { border-color: var(--electric); background: linear-gradient(180deg, rgba(41, 71, 255, .14), rgba(41, 71, 255, 0) 70%), var(--carbon); }
+  .plan h3 { margin: 0; font-size: 17px; font-weight: 500; }
+  .plan .price { margin-top: 8px; font-family: var(--display); font-size: 38px; line-height: 1; letter-spacing: -.02em; white-space: nowrap; }
+  .plan .price small { font-family: var(--sans); font-size: 13.5px; color: var(--haze); letter-spacing: 0; }
+  .plan .alt { font-size: 13px; color: var(--haze); min-height: 2.9em; }
+  .plan ul { list-style: none; margin: 12px 0 0; padding: 14px 0 0; border-top: 1px solid var(--border-light); display: grid; gap: 8px; font-size: 13.5px; color: var(--haze); }
+  .plan li { display: flex; gap: 10px; } .plan li::before { content: ''; flex: none; width: 6px; height: 6px; margin-top: 8px; border-radius: 2px; background: var(--electric); }
+  .addon { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; margin-top: 14px; padding: 18px 22px; border: 1px solid var(--border); border-radius: var(--radius); font-size: 14px; color: var(--haze); }
+  .addon b { color: var(--moon); font-weight: 500; }
+  .fine { margin-top: 14px; font-size: 13px; color: var(--haze); }
+
   /* downloads */
   .dl { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 40px; }
   .dl .card { display: flex; flex-direction: column; gap: 4px; padding: 28px; }
@@ -142,19 +166,19 @@
   footer a { text-decoration: none; } footer a:hover { color: var(--moon); }
 
   @media (max-width: 880px) {
-    nav { display: none; } .chip { margin-left: auto; } .hero .wrap { grid-template-columns: minmax(0, 1fr); }
+    nav { display: none; } .plans { grid-template-columns: repeat(2, minmax(0, 1fr)); } .fmt td:nth-child(3), .fmt th:nth-child(3) { display: none; } .chip { margin-left: auto; } .hero .wrap { grid-template-columns: minmax(0, 1fr); }
     section > .wrap { margin: 0 12px; padding: 40px 20px 44px; border-radius: var(--radius); }
     #download > .wrap { margin: 0; padding: 0 18px; }
     .grid { grid-template-columns: 1fr 1fr; } .split { grid-template-columns: 1fr; } .dl, .sheets { grid-template-columns: 1fr; }
   }
-  @media (max-width: 560px) { .grid { grid-template-columns: 1fr; } .hero { padding-top: 64px; } .wrap { padding: 0 18px; } }
+  @media (max-width: 560px) { .plans { grid-template-columns: minmax(0, 1fr); } .grid { grid-template-columns: 1fr; } .hero { padding-top: 64px; } .wrap { padding: 0 18px; } }
 </style>
 </head>
 <body id="top">
 <header>
   <div class="wrap">
     <a class="brand" href="#top"><img src="assets/mark.svg" alt=""><span>lap copilot</span></a>
-    <nav aria-label="Sections"><a href="#features">Features</a><a href="#replay">3D Animation</a><a href="#reports">Reports</a><a href="#download">Download</a></nav>
+    <nav aria-label="Sections"><a href="#features">Features</a><a href="#analysis">Analysis</a><a href="#replay">3D Animation</a><a href="#reports">Reports</a><a href="#pricing">Pricing</a><a href="#download">Download</a></nav>
     <a class="chip" href="#download" id="chip"><i></i><span id="chip-text">Coming soon</span></a>
   </div>
 </header>
@@ -193,6 +217,37 @@
   </div>
 </section>
 
+<section id="analysis">
+  <div class="wrap">
+    <div class="split top">
+      <div class="head"><div class="eyebrow">Analysis</div><h2>Open the file your logger already writes.</h2>
+        <p>Drop a recording or a whole session folder on the window. Every format opens the same way: laps, graph, track map, coaching and the 3D Animation.</p></div>
+      <ul class="ticks">
+        <li>Laps and sectors found from the GPS, with an ideal lap from your best sectors.</li>
+        <li>Speed, delta, throttle, brake, gear and every logged channel on one graph, lap against lap.</li>
+        <li>The track map with the line of each lap, and where one gains or loses.</li>
+        <li>Onboard video in step with the data, linked on its own when it has the recording's name.</li>
+        <li>Each file is converted once; the original stays where it is.</li>
+      </ul>
+    </div>
+    <table class="fmt">
+      <thead><tr><th>Logger</th><th>File</th><th>Where it comes from</th></tr></thead>
+      <tbody>
+        <tr><td>VBOX</td><td>.vbo</td><td>Straight from the SD card. A camera file (.mp4) with the same name is linked on its own.</td></tr>
+        <tr><td>MoTeC i2</td><td>.ld</td><td>The log file as i2 downloads it from the logger.</td></tr>
+        <tr><td>Bosch WinDarab</td><td>.bmsbin</td><td>The measurement file as WinDarab stores it.</td></tr>
+        <tr><td>Cosworth Pi Toolbox</td><td>.pds</td><td>The logger offload as Pi Toolbox stores it.</td></tr>
+        <tr><td>iRacing</td><td>.ibt</td><td>Telemetry switched on in the car; the file is in Documents\iRacing\telemetry.</td></tr>
+        <tr><td>Le Mans Ultimate</td><td>.duckdb</td><td>The telemetry file the game writes for a session.</td></tr>
+        <tr><td>Assetto Corsa</td><td>.tc  .ct</td><td>The file Assetto Corsa keeps of one lap.</td></tr>
+        <tr><td>Alfano, Unipro and others</td><td>.csv  .tsv  .txt  .zip</td><td>A table export with latitude and longitude columns.</td></tr>
+        <tr><td>Onboard video</td><td>.mp4  .mov  .m4v  .webm</td><td>Dropped together with its recording, or kept in the same folder.</td></tr>
+      </tbody>
+    </table>
+    <p class="rule"><b>One rule for every file:</b> it must hold the GPS position. Laps, sectors and the track map are made from it.</p>
+  </div>
+</section>
+
 <section id="replay">
   <div class="wrap split">
     <div class="head"><div class="eyebrow">3D Animation</div><h2>See the lap, not only the numbers.</h2>
@@ -222,6 +277,25 @@
         <figcaption><b>Electronics &amp; Brake Balance</b><span>ABS, TC and brake bias per corner, with the metres from the line.</span></figcaption></figure>
     </div>
     <div class="kinds"><span>Driver Report</span><span>Weekend Report</span><span>Session Coach</span><span>Pre Event</span><span>Electronics &amp; Brake Balance</span><span>Driver Performance</span></div>
+  </div>
+</section>
+
+<section id="pricing">
+  <div class="wrap">
+    <div class="head"><div class="eyebrow">Pricing</div><h2>Start free. Pay by the month or the season.</h2>
+      <p>Try everything for 7 days with only an e-mail address: no card, and nothing renews by itself.</p></div>
+    <div class="plans">
+      <div class="plan"><h3>Free trial</h3><div class="price">€0 <small>7 days</small></div><div class="alt">No card needed.</div>
+        <ul><li>Graph and track map, open</li><li>Coach, 3D Animation with video export and PDF reports, 3 times each</li></ul></div>
+      <div class="plan pick"><h3>Driver</h3><div class="price">€19 <small>/ month</small></div><div class="alt">or €149 a season, €129 when bought in February or March</div>
+        <ul><li>Everything in the analysis, the Coach and the 3D Animation</li><li>The Driver Report of a session</li><li>One computer</li></ul></div>
+      <div class="plan"><h3>Team</h3><div class="price">€299 <small>/ season</small></div><div class="alt">Paid upfront for the season</div>
+        <ul><li>2 engineer seats; each extra engineer €149</li><li>The first 3 drivers free, then €99 each</li><li>Engineers build every report except the Pre Event Report</li><li>Drivers get the Driver Report of a session</li><li>Keys for every driver and engineer</li></ul></div>
+      <div class="plan"><h3>Team Pro</h3><div class="price">+€990 <small>/ season</small></div><div class="alt">On top of Team</div>
+        <ul><li>The first 10 drivers free</li><li>The Pre Event Report</li><li>Every car overlaid</li><li>Archive across seasons</li><li>Team logo on the reports</li><li>Priority support</li></ul></div>
+    </div>
+    <div class="addon"><b>Driver Coach</b><span>An add-on for any driver, with an own account or in a team: every report except the Pre Event Report. Price to be announced.</span></div>
+    <p class="fine">Prices in euro, without VAT. Plans open when Lap CoPilot launches.</p>
   </div>
 </section>
 
@@ -299,7 +373,7 @@
   const tabs = [...document.querySelectorAll('nav a')], spy = new IntersectionObserver(es => es.forEach(e => {
     if (e.isIntersecting) tabs.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id));
   }), { rootMargin: '-45% 0px -50% 0px' });
-  ['features', 'replay', 'reports', 'download'].forEach(id => spy.observe($(id)));
+  ['features', 'analysis', 'replay', 'reports', 'pricing', 'download'].forEach(id => spy.observe($(id)));
   if (C.comingSoon) return fail('Lap CoPilot is coming soon.', true);
   if (!/^[\w.-]+\/[\w.-]+$/.test(repo)) return fail('Downloads are not published yet.', true);
   fetch(`${C.api ?? 'https://api.github.com'}/repos/${repo}/releases/latest`, { headers: { Accept: 'application/vnd.github+json' } })
