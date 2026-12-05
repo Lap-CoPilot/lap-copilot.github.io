@@ -87,6 +87,10 @@
                     background: linear-gradient(180deg, rgba(19, 19, 24, .7), rgba(19, 19, 24, .25)); max-width: 1104px; padding-left: 48px; padding-right: 48px; }
   section .eyebrow { display: flex; align-items: center; gap: 12px; color: var(--sky); } section .eyebrow::before { content: ''; width: 28px; height: 1px; background: currentColor; }
   #features { padding-top: 56px; }
+  /* the download section sits open on the page, as in the first version */
+  #download { padding-top: 96px; }
+  #download > .wrap { padding: 0 28px; border: 0; border-radius: 0; background: none; max-width: 1160px; }
+  #download .eyebrow { color: var(--haze); } #download .eyebrow::before { display: none; }
   .head { max-width: 640px; }
   .head h2 { margin-top: 12px; font-size: clamp(32px, 4.4vw, 48px); line-height: 1.04; }
   .head p { margin: 14px 0 0; color: var(--haze); font-size: 16.5px; }
@@ -140,6 +144,7 @@
   @media (max-width: 880px) {
     nav { display: none; } .chip { margin-left: auto; } .hero .wrap { grid-template-columns: minmax(0, 1fr); }
     section > .wrap { margin: 0 12px; padding: 40px 20px 44px; border-radius: var(--radius); }
+    #download > .wrap { margin: 0; padding: 0 18px; }
     .grid { grid-template-columns: 1fr 1fr; } .split { grid-template-columns: 1fr; } .dl, .sheets { grid-template-columns: 1fr; }
   }
   @media (max-width: 560px) { .grid { grid-template-columns: 1fr; } .hero { padding-top: 64px; } .wrap { padding: 0 18px; } }
