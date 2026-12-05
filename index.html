@@ -12,196 +12,153 @@
   @font-face { font-family: 'Hanken Grotesk'; src: url('fonts/hanken.woff2') format('woff2'); font-weight: 300 700; font-display: swap; }
   @font-face { font-family: 'IBM Plex Mono'; src: url('fonts/plex-mono-400.woff2') format('woff2'); font-weight: 400; font-display: swap; }
   @font-face { font-family: 'IBM Plex Mono'; src: url('fonts/plex-mono-500.woff2') format('woff2'); font-weight: 500; font-display: swap; }
-  /* the app's Home (app/css/app.css #hub, .hub-rail, .hub-card) and its tokens (app/css/theme.css) */
+  /* the app's own palette and shapes (app/css/theme.css) */
   :root {
-    --abyss: #05061a; --carbon: #131318; --rail: rgba(13, 14, 26, .78); --graphite: #23232c; --haze: #8d8e9b; --moon: #f4f3ee;
-    --electric: #2947ff; --sky: #6c8aff; --hover: #1c1c24; --accent-soft: rgba(41, 71, 255, .16);
-    --border: rgba(244, 243, 238, .12); --border-light: rgba(244, 243, 238, .07);
+    --void: #08080c; --carbon: #131318; --graphite: #23232c; --haze: #8d8e9b; --moon: #f4f3ee;
+    --electric: #2947ff; --sky: #6c8aff; --green: #3dff8b; --red: #ff3d50;
+    --border: rgba(244, 243, 238, .12); --border-light: rgba(244, 243, 238, .07); --accent-soft: rgba(41, 71, 255, .16);
     --display: 'Lap CoPilot Display', 'Hanken Grotesk', 'Helvetica Neue', Arial, sans-serif;
     --sans: 'Hanken Grotesk', 'Helvetica Neue', Arial, sans-serif; --mono: 'IBM Plex Mono', ui-monospace, Menlo, monospace;
-    --radius: 18px; --radius-sm: 12px; --radius-lg: 24px; --railw: 216px;
+    --radius: 18px; --radius-sm: 12px; --radius-lg: 28px;
   }
-  * { box-sizing: border-box; min-width: 0; }
-  html { scroll-behavior: smooth; scroll-padding-top: 24px; }
-  body { margin: 0; color: var(--moon); font: 400 15px/1.6 var(--sans); -webkit-font-smoothing: antialiased; overflow-x: clip;
-         background: radial-gradient(90% 60% at 60% -10%, rgba(41, 71, 255, .2) 0%, rgba(5, 6, 26, 0) 60%) no-repeat, var(--abyss); }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--void); color: var(--moon); font: 400 15px/1.6 var(--sans); -webkit-font-smoothing: antialiased; }
   a { color: inherit; }
-  .mono { font-family: var(--mono); font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--haze); }
-  h1, h2 { font-family: var(--display); font-weight: 400; letter-spacing: -.02em; margin: 0; text-wrap: balance; }
-  .ic { width: 17px; height: 17px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-  .btn { display: inline-flex; align-items: center; gap: 9px; height: 44px; padding: 0 20px; border-radius: 999px; border: 1px solid var(--border);
-         background: var(--graphite); color: var(--moon); font: 500 14.5px var(--sans); text-decoration: none; cursor: pointer; transition: background .15s ease; }
+  .wrap { max-width: 1160px; margin: 0 auto; padding: 0 28px; }
+  .eyebrow { font-family: var(--mono); font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--haze); }
+  h1, h2 { font-family: var(--display); font-weight: 400; letter-spacing: -.02em; margin: 0; }
+  .btn { display: inline-flex; align-items: center; gap: 9px; height: 46px; padding: 0 22px; border-radius: 999px; border: 1px solid var(--border);
+         background: var(--graphite); color: var(--moon); font: 500 15px var(--sans); text-decoration: none; cursor: pointer; transition: background .15s ease, border-color .15s ease; }
   .btn:hover { background: #2e2e3a; }
   .btn.primary { background: var(--electric); border-color: var(--electric); color: #fff; }
   .btn.primary:hover { background: #3a56ff; }
-  .btn[aria-disabled="true"] { opacity: .55; pointer-events: none; }
-  a:focus-visible, .btn:focus-visible { outline: 2px solid var(--sky); outline-offset: 3px; }
+  .btn svg { width: 17px; height: 17px; }
+  .btn[aria-disabled="true"] { opacity: .5; pointer-events: none; }
 
-  /* the left list, as on the app's Home */
-  .rail { position: fixed; inset: 0 auto 0 0; width: var(--railw); z-index: 10; display: flex; flex-direction: column; gap: 2px; padding: 22px 12px 18px;
-          border-right: 1px solid var(--border-light); background: var(--rail); backdrop-filter: blur(18px); }
-  .brand { display: flex; align-items: center; gap: 10px; padding: 0 10px 22px; text-decoration: none; }
-  .brand img { width: 28px; height: 19px; }
-  .brand span { font-family: var(--display); font-size: 18px; letter-spacing: -.01em; }
-  .nav { display: flex; align-items: center; gap: 11px; height: 38px; padding: 0 12px; border-radius: var(--radius-sm); color: var(--haze); font-size: 13px; text-decoration: none; }
-  .nav:hover { background: var(--hover); color: var(--moon); }
-  .nav.on { background: var(--accent-soft); color: var(--moon); }
-  .railend { margin-top: auto; display: grid; gap: 12px; padding: 0 4px; }
-  .railend .btn { justify-content: center; height: 38px; font-size: 13px; }
-  .railend .mono { padding: 0 8px; font-size: 9.5px; }
+  /* top bar */
+  header { position: sticky; top: 0; z-index: 10; backdrop-filter: blur(18px) saturate(1.4); background: rgba(8, 8, 12, .72); border-bottom: 1px solid var(--border-light); }
+  header .wrap { display: flex; align-items: center; gap: 28px; height: 64px; }
+  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+  .brand img { width: 30px; height: 20px; }
+  .brand span { font-family: var(--display); font-size: 20px; letter-spacing: -.01em; }
+  nav { display: flex; gap: 24px; margin-left: auto; font-size: 14px; color: var(--haze); }
+  nav a { text-decoration: none; } nav a:hover { color: var(--moon); }
+  header .btn { height: 36px; padding: 0 16px; font-size: 13.5px; }
 
-  main { margin-left: var(--railw); }
-  .page { max-width: 1120px; margin: 0 auto; padding: 0 44px; }
-
-  /* top of the page: Home's title, cards and the workspace */
-  .hero { padding: 72px 0 0; }
-  .hero h1 { font-size: clamp(40px, 5.4vw, 64px); line-height: 1.02; max-width: 760px; }
-  .lede { max-width: 600px; margin: 18px 0 0; font-size: 17px; color: var(--haze); }
-  .cta { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 28px; }
-  .cta-note { margin-left: 6px; font-size: 13px; color: var(--haze); }
-  .cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-top: 40px; }
-  .card { display: grid; gap: 8px; align-content: start; min-height: 150px; padding: 22px 22px 20px; border: 1px solid var(--border); border-radius: var(--radius);
-          background: var(--carbon); text-decoration: none; transition: border-color .15s ease, background .15s ease; }
-  a.card:hover { border-color: var(--electric); background: var(--accent-soft); }
-  .card .ic { width: 22px; height: 22px; color: var(--sky); margin-bottom: 6px; }
-  .card b { font-size: 16px; font-weight: 500; }
-  .card span { font-size: 13px; line-height: 1.55; color: var(--haze); }
-  .card.primary { background: var(--electric); border-color: var(--electric); color: #fff; }
-  a.card.primary:hover { background: #3a56ff; }
-  .card.primary .ic, .card.primary span { color: rgba(255, 255, 255, .86); }
-  .shot { margin: 28px 0 0; border-radius: var(--radius-lg); border: 1px solid var(--border); background: var(--carbon); padding: 8px;
-          box-shadow: 0 40px 120px rgba(41, 71, 255, .16), 0 20px 60px rgba(0, 0, 0, .5); }
-  .shot img { display: block; width: 100%; height: auto; border-radius: calc(var(--radius-lg) - 8px); }
-  .where { margin-top: 12px; text-align: right; line-height: 1.7; }
+  /* hero */
+  .hero { position: relative; padding: 88px 0 40px; text-align: center; overflow: hidden;
+          background: radial-gradient(70% 60% at 50% 0%, rgba(41, 71, 255, .22) 0%, rgba(8, 8, 12, 0) 70%); }
+  .hero h1 { margin: 18px auto 0; max-width: 820px; font-size: clamp(42px, 7vw, 76px); line-height: .98; }
+  .hero p.lede { max-width: 620px; margin: 22px auto 0; font-size: 18px; color: var(--haze); }
+  .cta { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 34px; }
+  .cta-note { margin-top: 14px; font-family: var(--mono); font-size: 11.5px; color: var(--haze); letter-spacing: .04em; }
+  .shot { margin: 56px auto 0; max-width: 1120px; border-radius: var(--radius-lg); border: 1px solid var(--border); background: var(--carbon); padding: 10px;
+          box-shadow: 0 40px 120px rgba(41, 71, 255, .18), 0 20px 60px rgba(0, 0, 0, .5); }
+  .shot img { display: block; width: 100%; height: auto; border-radius: var(--radius); }
 
   /* sections */
-  section { padding: 104px 0 0; }
-  .head { max-width: 620px; }
-  .head h2 { margin-top: 10px; font-size: clamp(30px, 3.6vw, 42px); line-height: 1.06; }
-  .head p { margin: 12px 0 0; color: var(--haze); font-size: 16px; }
-  .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 34px; }
-  .split { display: grid; grid-template-columns: 5fr 7fr; gap: 44px; align-items: center; }
-  .split .shot { margin: 0; }
-  .ticks { list-style: none; margin: 22px 0 0; padding: 0; display: grid; gap: 10px; }
-  .ticks li { display: flex; gap: 12px; color: var(--haze); font-size: 15px; }
-  .ticks li::before { content: ''; flex: none; width: 6px; height: 6px; margin-top: 9px; border-radius: 2px; background: var(--electric); }
+  section { padding: 96px 0 0; }
+  .head { max-width: 640px; }
+  .head h2 { margin-top: 12px; font-size: clamp(32px, 4.4vw, 48px); line-height: 1.04; }
+  .head p { margin: 14px 0 0; color: var(--haze); font-size: 16.5px; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 40px; }
+  .card { padding: 24px 24px 22px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--carbon); }
+  .card svg { width: 24px; height: 24px; color: var(--sky); fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  .card b { display: block; margin: 12px 0 6px; font-size: 17px; font-weight: 500; }
+  .card span { color: var(--haze); font-size: 14px; line-height: 1.6; }
+
+  .split { display: grid; grid-template-columns: 5fr 7fr; gap: 48px; align-items: center; }
+  .split ul { list-style: none; margin: 24px 0 0; padding: 0; display: grid; gap: 12px; }
+  .split li { display: flex; gap: 12px; color: var(--haze); font-size: 15px; }
+  .split li::before { content: ''; flex: none; width: 7px; height: 7px; margin-top: 9px; border-radius: 2px; background: var(--electric); }
+  .split .shot { margin: 0; padding: 8px; }
+
 
   /* reports: the sheets as they print */
-  .sheets { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 34px; }
+  .sheets { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 40px; }
   .sheet { margin: 0; padding: 14px 14px 18px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--carbon); }
   .sheet img { display: block; width: 100%; height: auto; border-radius: 6px; background: #fff; box-shadow: 0 14px 40px rgba(0, 0, 0, .45); }
   .sheet figcaption { display: grid; gap: 2px; padding: 14px 6px 0; }
-  .sheet b { font-size: 15.5px; font-weight: 500; }
-  .sheet span { font-size: 13px; color: var(--haze); }
+  .sheet b { font-size: 16px; font-weight: 500; }
+  .sheet span { font-size: 14px; color: var(--haze); }
   .kinds { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
   .kinds span { padding: 6px 12px; border: 1px solid var(--border); border-radius: 999px; font-size: 12.5px; color: var(--haze); }
 
   /* downloads */
-  .dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 34px; }
-  .dl .card { gap: 4px; padding: 26px; }
-  .dl .card.mine { border-color: var(--electric); background: linear-gradient(180deg, rgba(41, 71, 255, .14), rgba(41, 71, 255, 0) 70%), var(--carbon); }
-  .dl h3 { margin: 0; font-family: var(--display); font-weight: 400; font-size: 26px; letter-spacing: -.01em; }
-  .dl .req { color: var(--haze); font-size: 13.5px; }
-  .dl .file { margin-top: 16px; font-family: var(--mono); font-size: 11.5px; color: var(--haze); min-height: 1.6em; overflow-wrap: anywhere; }
-  .dl .btn { margin-top: 10px; justify-self: start; }
-  .status { margin-top: 16px; font-size: 13px; color: var(--haze); }
-  .notes { margin-top: 16px; padding: 24px 26px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--carbon); }
-  .notes .top { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
-  .notes h3 { margin: 0; font-size: 17px; font-weight: 500; }
-  .notes .date { font-family: var(--mono); font-size: 11.5px; color: var(--haze); }
-  .notes a.more { margin-left: auto; font-size: 13.5px; color: var(--sky); text-decoration: none; }
-  .notes ul { margin: 12px 0 0; padding-left: 18px; color: var(--haze); font-size: 14px; }
+  .dl { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 40px; }
+  .dl .card { display: flex; flex-direction: column; gap: 4px; padding: 28px; }
+  .dl .card.mine { border-color: var(--electric); background: linear-gradient(180deg, rgba(41, 71, 255, .12), rgba(41, 71, 255, 0) 70%), var(--carbon); }
+  .dl h3 { margin: 0; font-family: var(--display); font-weight: 400; font-size: 28px; letter-spacing: -.01em; }
+  .dl .req { color: var(--haze); font-size: 14px; }
+  .dl .file { margin-top: 18px; font-family: var(--mono); font-size: 11.5px; color: var(--haze); min-height: 1.6em; overflow-wrap: anywhere; }
+  .dl .btn { margin-top: 12px; align-self: flex-start; }
+  .status { margin-top: 18px; font-family: var(--mono); font-size: 12px; color: var(--haze); }
 
-  footer { margin-top: 110px; padding: 28px 0 40px; border-top: 1px solid var(--border-light); color: var(--haze); font-size: 13px; }
-  footer .page { display: flex; gap: 20px; align-items: center; flex-wrap: wrap; }
-  footer .brand { padding: 0; } footer .brand span { font-size: 16px; color: var(--moon); }
+  .notes { margin-top: 18px; padding: 26px 28px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--carbon); }
+  .notes .top { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
+  .notes h3 { margin: 0; font-size: 18px; font-weight: 500; }
+  .notes .date { font-family: var(--mono); font-size: 11.5px; color: var(--haze); }
+  .notes a.more { margin-left: auto; font-size: 14px; color: var(--sky); text-decoration: none; }
+  .notes ul { margin: 14px 0 0; padding-left: 18px; color: var(--haze); font-size: 14.5px; }
+  .notes li { margin: 4px 0; }
+
+  footer { margin-top: 110px; padding: 34px 0 44px; border-top: 1px solid var(--border-light); color: var(--haze); font-size: 13.5px; }
+  footer .wrap { display: flex; gap: 20px; align-items: center; flex-wrap: wrap; }
+  footer .brand span { font-size: 17px; color: var(--moon); }
   footer .right { margin-left: auto; display: flex; gap: 20px; }
   footer a { text-decoration: none; } footer a:hover { color: var(--moon); }
 
-  @media (max-width: 1100px) { .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  /* narrow: the list becomes a bar across the top, the sections a row to scroll */
-  @media (max-width: 860px) {
-    .rail { position: sticky; inset: auto; top: 0; width: auto; flex-direction: row; flex-wrap: wrap; align-items: center; gap: 4px 2px; padding: 10px 14px; border-right: 0; border-bottom: 1px solid var(--border-light); }
-    .brand { padding: 0 6px 0 2px; margin-right: auto; }
-    .railend { margin: 0; padding: 0; } .railend .mono { display: none; }
-    .navs { order: 3; flex-basis: 100%; display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; }
-    .nav { flex: none; height: 34px; padding: 0 10px; }
-    main { margin-left: 0; } .page { padding: 0 20px; }
-    .split, .sheets, .dl { grid-template-columns: minmax(0, 1fr); }
-    .hero { padding-top: 44px; }
+  @media (max-width: 880px) {
+    nav { display: none; } header .btn { margin-left: auto; }
+    .grid { grid-template-columns: 1fr 1fr; } .split { grid-template-columns: 1fr; } .dl, .sheets { grid-template-columns: 1fr; }
   }
-  @media (max-width: 560px) { .cards, .grid { grid-template-columns: minmax(0, 1fr); } .card { min-height: 0; } .where { text-align: left; } }
-  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  @media (max-width: 560px) { .grid { grid-template-columns: 1fr; } .hero { padding-top: 64px; } .wrap { padding: 0 18px; } }
 </style>
 </head>
-<body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="i-home" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></symbol>
-  <symbol id="i-graph" viewBox="0 0 24 24"><path d="M3 17l5-6 4 3 6-8 3 4"/><path d="M3 21h18"/></symbol>
-  <symbol id="i-coach" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></symbol>
-  <symbol id="i-cube" viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></symbol>
-  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/></symbol>
-  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 6h7l2 2h9v11H3z"/></symbol>
-  <symbol id="i-video" viewBox="0 0 24 24"><rect x="3" y="5" width="13" height="14" rx="2"/><path d="M16 10l5-3v10l-5-3"/></symbol>
-  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></symbol>
-</svg>
-
-<aside class="rail">
-  <a class="brand" href="#top"><img src="assets/mark.svg" alt=""><span>lap copilot</span></a>
-  <nav class="navs" aria-label="Sections">
-    <a class="nav on" href="#top"><svg class="ic"><use href="#i-home"/></svg><span>Home</span></a>
-    <a class="nav" href="#features"><svg class="ic"><use href="#i-graph"/></svg><span>Features</span></a>
-    <a class="nav" href="#replay"><svg class="ic"><use href="#i-cube"/></svg><span>3D Animation</span></a>
-    <a class="nav" href="#reports"><svg class="ic"><use href="#i-doc"/></svg><span>Reports</span></a>
-    <a class="nav" href="#download"><svg class="ic"><use href="#i-down"/></svg><span>Download</span></a>
-  </nav>
-  <div class="railend">
+<body id="top">
+<header>
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="assets/mark.svg" alt=""><span>lap copilot</span></a>
+    <nav><a href="#features">Features</a><a href="#replay">3D Animation</a><a href="#reports">Reports</a><a href="#download">Download</a></nav>
     <a class="btn primary" href="#download">Download</a>
-    <span class="mono" id="rail-ver">macOS · Windows</span>
   </div>
-</aside>
+</header>
 
-<main>
-<div class="hero" id="top">
-  <div class="page">
+<div class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Lap CoPilot · telemetry for racing drivers</div>
     <h1>Find the time in every corner.</h1>
     <p class="lede">Open a recording, compare your laps against the reference and see where the time goes: on the graph, the track map, in 3D, with a coach that says what to try next.</p>
     <div class="cta">
-      <a class="btn primary" id="cta-main" href="#download"><svg class="ic"><use href="#i-down"/></svg><span>Download</span></a>
+      <a class="btn primary" id="cta-main" href="#download"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span>Download</span></a>
       <a class="btn" href="#download">All downloads</a>
-      <span class="cta-note" id="cta-note">macOS and Windows</span>
     </div>
-    <div class="cards">
-      <a class="card primary" href="#features"><svg class="ic"><use href="#i-graph"/></svg><b>Compare laps</b><span>Speed, delta and inputs, lap against lap, with an ideal lap from your best sectors.</span></a>
-      <a class="card" href="#features"><svg class="ic"><use href="#i-coach"/></svg><b>Coach</b><span>Where the time goes, corner by corner, and one thing to try next run.</span></a>
-      <a class="card" href="#replay"><svg class="ic"><use href="#i-cube"/></svg><b>3D Animation</b><span>Your laps driven again on the real circuit, side by side.</span></a>
-      <a class="card" href="#reports"><svg class="ic"><use href="#i-doc"/></svg><b>Reports</b><span>Driver, Session Coach, Pre Event and Electronics reports as PDFs.</span></a>
-    </div>
+    <div class="cta-note" id="cta-note">macOS and Windows · from GitHub Releases</div>
     <div class="shot"><img src="assets/workspace.jpg" alt="The Lap CoPilot workspace: two laps compared, with the coach, the graph, the track map and the sector times" width="2400" height="1433"></div>
-    <div class="where mono">Autodromo Enzo e Dino Ferrari<br>Imola, Italy<br>44.344° N / 11.717° E</div>
   </div>
 </div>
 
 <section id="features">
-  <div class="page">
-    <div class="head"><div class="mono">What it does</div><h2>From the logger to the next run, in one place.</h2>
+  <div class="wrap">
+    <div class="head"><div class="eyebrow">What it does</div><h2>From the logger to the next run, in one place.</h2>
       <p>Everything a driver and an engineer look at after a session, made to be read at the track.</p></div>
     <div class="grid">
-      <div class="card"><svg class="ic"><use href="#i-graph"/></svg><b>Compare laps</b><span>Speed, delta time, throttle and brake on one graph, lap against lap, with the sector times and an ideal lap built from your best sectors.</span></div>
-      <div class="card"><svg class="ic"><use href="#i-coach"/></svg><b>A coach per corner</b><span>Where you lose time, corner by corner, and why: braking, apex or exit, with one thing to try on the next run.</span></div>
-      <div class="card"><svg class="ic"><use href="#i-cube"/></svg><b>3D Animation</b><span>Your laps driven again on the real circuit, side by side, with where each car braked, turned in and got back on the power.</span></div>
-      <div class="card"><svg class="ic"><use href="#i-doc"/></svg><b>Reports</b><span>Driver, Session Coach, Pre Event and Electronics &amp; Brake Balance reports as PDFs, ready for the driver, the coach or the engineer.</span></div>
-      <div class="card"><svg class="ic"><use href="#i-folder"/></svg><b>A library that files itself</b><span>Every recording you open is filed by year, championship, event, session and driver. The files stay where they are.</span></div>
-      <div class="card"><svg class="ic"><use href="#i-video"/></svg><b>Onboard video</b><span>The onboard video in step with the data, and a shareable video of the lap with the times on it.</span></div>
+      <div class="card"><svg viewBox="0 0 24 24"><path d="M3 17l5-6 4 3 6-8 3 4"/><path d="M3 21h18"/></svg><b>Compare laps</b><span>Speed, delta time, throttle and brake on one graph, lap against lap, with the sector times and an ideal lap built from your best sectors.</span></div>
+      <div class="card"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg><b>A coach per corner</b><span>Where you lose time, corner by corner, and why: braking, apex or exit, with one thing to try on the next run.</span></div>
+      <div class="card"><svg viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg><b>3D Animation</b><span>Your laps driven again on the real circuit, side by side, with where each car braked, turned in and got back on the power.</span></div>
+      <div class="card"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/></svg><b>Reports</b><span>Session, Pre Event and Electronics &amp; Brake Balance reports as PDFs, ready for the driver, the coach or the engineer.</span></div>
+      <div class="card"><svg viewBox="0 0 24 24"><path d="M3 6h7l2 2h9v11H3z"/></svg><b>A library that files itself</b><span>Every recording you open is filed by year, championship, event, session and driver. The files stay where they are.</span></div>
+      <div class="card"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="13" height="14" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg><b>Onboard video</b><span>The onboard video in step with the data, and a shareable video of the lap with the times on it.</span></div>
     </div>
   </div>
 </section>
 
 <section id="replay">
-  <div class="page split">
-    <div class="head"><div class="mono">3D Animation</div><h2>See the lap, not only the numbers.</h2>
+  <div class="wrap split">
+    <div class="head"><div class="eyebrow">3D Animation</div><h2>See the lap, not only the numbers.</h2>
       <p>Pick laps and watch them on the circuit they were driven on, the camera on the car you choose.</p>
-      <ul class="ticks">
+      <ul>
         <li>Several laps at once, the gap to the reference in time and in metres.</li>
         <li>Brake points, apexes and throttle points for the corner ahead, at the side of the picture.</li>
         <li>A corner card with entry, mid and exit against the reference, and what to try.</li>
@@ -212,8 +169,8 @@
 </section>
 
 <section id="reports">
-  <div class="page">
-    <div class="head"><div class="mono">Reports</div><h2>Sheets an engineer can file.</h2>
+  <div class="wrap">
+    <div class="head"><div class="eyebrow">Reports</div><h2>Sheets an engineer can file.</h2>
       <p>One click from the session to a PDF, filled from the data and the driver's own words. Your team logo prints at the top when you set one.</p></div>
     <div class="sheets">
       <figure class="sheet"><img src="assets/rep-driver.jpg" alt="Driver Report: the driver's ratings for grip, balance, braking, traction and ride, against the ideal point" width="1600" height="846" loading="lazy">
@@ -230,8 +187,8 @@
 </section>
 
 <section id="download">
-  <div class="page">
-    <div class="head"><div class="mono">Download</div><h2>Get Lap CoPilot.</h2>
+  <div class="wrap">
+    <div class="head"><div class="eyebrow">Download</div><h2>Get Lap CoPilot.</h2>
       <p>The installers come straight from the project's GitHub releases. The app tells you when a new version is ready.</p></div>
     <div class="dl">
       <div class="card" data-os="mac"><h3>macOS</h3><span class="req">Apple silicon (M1 and newer)</span>
@@ -248,13 +205,12 @@
 </section>
 
 <footer>
-  <div class="page">
+  <div class="wrap">
     <a class="brand" href="#top"><img src="assets/mark.svg" alt=""><span>lap copilot</span></a>
     <span>© <span id="year"></span> Lap CoPilot</span>
     <div class="right"><a href="#download">Download</a><a id="foot-releases" href="#">Releases on GitHub</a></div>
   </div>
 </footer>
-</main>
 
 <script src="site-config.js"></script>
 <script>
@@ -279,7 +235,7 @@
       card.querySelector('[data-file]').textContent = f ? `${f.name} · ${mb(f.size)}` : 'On the release page';
     }
     if (mine) { const f = links[mine]; $('cta-main').href = f ? f.url : '#download'; }
-    $('cta-note').textContent = `Version ${version} · macOS and Windows`; $('rail-ver').textContent = 'Version ' + version;
+    $('cta-note').textContent = `Version ${version} · macOS and Windows · from GitHub Releases`;
   };
 
   // release notes are the release's text: shown as plain lines, never as HTML
@@ -297,13 +253,8 @@
   const fail = (msg, none) => {
     show(C.fallbackVersion || '', {}); $('status').textContent = msg;
     if (none) document.querySelectorAll('[data-get]').forEach(a => { a.textContent = 'Coming soon'; a.href = '#'; a.setAttribute('aria-disabled', 'true'); a.closest('.card').querySelector('[data-file]').textContent = ''; });
-    if (none) { $('cta-main').href = '#download'; $('cta-main').querySelector('span').textContent = 'Coming soon' + (mine ? ' to ' + NAME[mine] : ''); $('cta-note').textContent = 'For macOS and Windows'; $('rail-ver').textContent = 'Coming soon'; }
+    if (none) { $('cta-main').href = '#download'; $('cta-main').querySelector('span').textContent = 'Coming soon' + (mine ? ' to ' + NAME[mine] : ''); $('cta-note').textContent = 'For macOS and Windows'; }
   };
-  // the left list lights the section in view, as the app's list lights the open page
-  const navs = [...document.querySelectorAll('.nav')], spy = new IntersectionObserver(es => es.forEach(e => {
-    if (e.isIntersecting) navs.forEach(n => n.classList.toggle('on', n.getAttribute('href') === '#' + e.target.id));
-  }), { rootMargin: '-45% 0px -50% 0px' });
-  ['top', 'features', 'replay', 'reports', 'download'].forEach(id => spy.observe($(id)));
   if (C.comingSoon) return fail('Lap CoPilot is coming soon.', true);
   if (!/^[\w.-]+\/[\w.-]+$/.test(repo)) return fail('Downloads are not published yet.', true);
   fetch(`${C.api ?? 'https://api.github.com'}/repos/${repo}/releases/latest`, { headers: { Accept: 'application/vnd.github+json' } })
