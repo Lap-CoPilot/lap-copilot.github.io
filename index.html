@@ -353,7 +353,7 @@
   if (mine === 'win') cta('win').parentNode.insertBefore(cta('win'), cta('mac'));
   cta(mine === 'win' ? 'mac' : 'win').classList.add('alt');
 
-  const PICK = { win: /-setup\.exe$/i, mac: /\.dmg$/i };   // the names the release workflow and tools/mac_release.sh give the files
+  const PICK = { win: /(-setup\.exe|-windows\.zip)$/i, mac: /\.dmg$/i };   // the names the release workflow and tools/mac_release.sh give the files
   const mb = n => (n / 1048576).toFixed(0) + ' MB';
   const show = (version, links) => {
     for (const os of ['mac', 'win']) {
