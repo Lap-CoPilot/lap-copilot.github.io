@@ -358,11 +358,13 @@
   const show = (version, links) => {
     for (const os of ['mac', 'win']) {
       const card = document.querySelector(`[data-os="${os}"]`), a = card.querySelector('[data-get]'), f = links[os];
-      a.href = f ? f.url : releases; a.removeAttribute('aria-disabled');
-      card.querySelector('[data-file]').textContent = f ? `${f.name} · ${mb(f.size)}` : 'On the release page';
+      if (f) { a.href = f.url; a.removeAttribute('aria-disabled'); }
+      else if (Object.keys(links).length) { a.textContent = 'Coming soon'; a.href = '#'; a.setAttribute('aria-disabled', 'true'); }   // released for the other system only
+      else { a.href = releases; a.removeAttribute('aria-disabled'); }
+      card.querySelector('[data-file]').textContent = f ? `${f.name} · ${mb(f.size)}` : Object.keys(links).length ? '' : 'On the release page';
     }
     for (const os of ['mac', 'win']) { const f = links[os]; cta(os).href = f ? f.url : '#download'; }
-    $('cta-note').textContent = `Version ${version} · macOS and Windows`; $('chip-text').textContent = 'v' + version; $('chip').querySelector('i').style.background = 'var(--green)';
+    $('cta-note').textContent = `Version ${version} · ` + (links.mac && !links.win ? 'macOS · Windows coming soon' : links.win && !links.mac ? 'Windows · macOS coming soon' : 'macOS and Windows'); $('chip-text').textContent = 'v' + version; $('chip').querySelector('i').style.background = 'var(--green)';
   };
 
   // release notes are the release's text: shown as plain lines, never as HTML
@@ -396,7 +398,7 @@
       for (const a of rel.assets || []) for (const os in PICK) if (!links[os] && PICK[os].test(a.name)) links[os] = { url: a.browser_download_url, name: a.name, size: a.size };
       const version = String(rel.tag_name || '').replace(/^v/, '') || C.fallbackVersion;
       show(version, links);
-      $('status').textContent = `Latest version ${version}` + (links.mac && links.win ? '' : ' · the missing installer is on the release page');
+      $('status').textContent = `Latest version ${version} · free to use, every feature open`;
       notes(rel);
     })
     .catch(() => fail('GitHub could not be reached: the buttons open the release page.'));
